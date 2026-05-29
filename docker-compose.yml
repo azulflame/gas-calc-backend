@@ -1,0 +1,23 @@
+services:
+  database:
+    image: "postgres:latest"
+    ports:
+      - 5432:5432
+    environment:
+      POSTGRES_USER: username # The PostgreSQL user (useful to connect to the database)
+      POSTGRES_PASSWORD: password # The PostgreSQL password (useful to connect to the database)
+      POSTGRES_DB: default_database # The PostgreSQL default database (automatically created at first launch)
+    volumes:
+      - ./db-data/:/var/lib/postgresql/data/
+  local-oidc:
+    profiles: [dev]
+    image: "ghcr.io/businesssimulations/dev-oidc-toolkit"
+    ports:
+      - 8002:80
+    environment:
+      DevOidcToolkit__Users_0__Email: test@localhost
+      DevOidcToolkit__Users_0__FirstName: Test
+      DevOidcToolkit__Users_0__LastName: User
+      DevOidcToolkit__Clients__0__Id: client
+      DevOidcToolkit__Clients__0__Secret: secret
+      DevOidcToolkit__Clients__0__RedirectUris__INDEX: http://localhost:3000/callback
